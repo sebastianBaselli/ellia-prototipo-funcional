@@ -606,6 +606,13 @@
         window.ElliaPlantillas.cifrasDe(window.ElliaCalculo, DATOS.perfil, DATOS.escenarios[e]));
     });
     window.ElliaChat.cargar(RESP);
+    // La simulación se muestra en una pantalla aparte, a la que se llega desde el chat (9.3.4). Al volver, sigue la conversación.
+    window.ElliaChat.abrirSimulacion(function (nodo, rotulo, alCerrar) {
+      var p = pantalla({ volver: function () { sacar(); if (alCerrar) alCerrar(); } });
+      p.setAttribute('aria-label', rotulo); p.classList.add('pantalla-simulacion');
+      p.cuerpo.appendChild(nodo); empujar(p);
+      nodo.scrollIntoView && nodo.scrollIntoView({ block: 'start' });
+    });
     if (conPanel) {
       $('panel').hidden = false;
       $('panel-inicio').addEventListener('change', function (e) { iniciarSesion(e.target.value); });

@@ -14,6 +14,8 @@
   var gen = 0;           // se incrementa al reiniciar, para cancelar recorridos anteriores
   var cadena = Promise.resolve();
   var tarjetaSim = null; // tarjeta de la simulación, para "Volver a la simulación"
+  var tituloSim = '';
+  var abrirSim = null;   // si la app lo define, la simulación se abre en una pantalla aparte
   var IDS_PASOS = ['1.3', '1.4', '1.5', '1.6'];
 
   var hilo = document.getElementById('hilo');
@@ -133,7 +135,10 @@
     estado('Escenario ' + esc + ': inicio');
 
     if (modoInicio === 'inicio') {
-      return ellia(R['1.1'].texto).then(function () {
+      // El chat de inicio (E01) es compartido: en el escenario 2, antes del aviso, se usa el mismo saludo del escenario 1.
+      var saludo = R['1.1'];
+      if (esc === '2') saludo = D.escenarios['1'].respuestas.filter(function (r) { return r.id === '1.1'; })[0];
+      return ellia(saludo.texto).then(function () {
         if (g !== gen) return;
         var tarjeta = el('div', 'tarjeta sin-marco');
         var items = [];
@@ -285,14 +290,17 @@
     t.appendChild(lista(S.numeros.aConsiderar, ICONO_AVISO, 'a-considerar'));
     t.appendChild(el('p', 'resumen', S.numeros.resumen));
     t.appendChild(el('p', 'porque', S.porque));
-    tarjetaSim = t;
-    agregar(t, true).then(function () {
+    tarjetaSim = t; tituloSim = S.cabecera;
+    function seguir() {
       mostrarChips();
-      return sleep(E.recorrido.demoraAntesDeSiguienteTarjetaMs);
-    }).then(function () {
-      if (g !== gen) return;
-      if (E.recorrido.pausaActiva) invitacionPausa(g); else verificacion(g);
-    });
+      return sleep(E.recorrido.demoraAntesDeSiguienteTarjetaMs).then(function () {
+        if (g !== gen) return;
+        if (E.recorrido.pausaActiva) invitacionPausa(g); else verificacion(g);
+      });
+    }
+    // Con el prototipo funcional la simulación se abre en una pantalla aparte (9.3.4) y al volver sigue la conversación.
+    if (abrirSim) abrirSim(t, tituloSim, function () { if (g === gen) seguir(); });
+    else agregar(t, true).then(seguir);
   }
 
   function mostrarChips() {
@@ -307,6 +315,7 @@
 
   function volverASimulacion() {
     if (!tarjetaSim) return;
+    if (abrirSim) { abrirSim(tarjetaSim, tituloSim, null); return; }
     tarjetaSim.scrollIntoView({ block: 'start' });
     tarjetaSim.classList.add('resaltada');
     setTimeout(function () { tarjetaSim.classList.remove('resaltada'); }, 1500);
@@ -462,6 +471,7 @@
   // ---------- interfaz hacia la aplicación ----------
   window.ElliaChat = {
     cargar: function (datos) { D = datos; },
+    abrirSimulacion: function (fn) { abrirSim = fn; },
     iniciar: function (op) {
       esc = op.esc === '2' ? '2' : '1';
       modoInicio = op.modo === 'aviso' ? 'aviso' : 'inicio';
