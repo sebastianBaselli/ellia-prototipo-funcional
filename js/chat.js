@@ -274,7 +274,8 @@
     var t = el('article', 'tarjeta simulacion');
     t.setAttribute('aria-label', S.cabecera);
     t.appendChild(el('h2', 'cabecera', S.cabecera));
-    t.appendChild(el('p', 'subtitulo', S.subtitulo));
+    // En la pantalla aparte, "Así quedaría tu mes" es el título del encabezado (Figma E03); en el chat va dentro de la tarjeta.
+    if (!abrirSim) t.appendChild(el('p', 'subtitulo', S.subtitulo));
     S.cifras.forEach(function (c, i) {
       var d = el('div', 'cifra cifra-' + (i + 1));
       d.appendChild(el('span', 'valor', c.valor));
@@ -290,7 +291,7 @@
     t.appendChild(lista(S.numeros.aConsiderar, ICONO_AVISO, 'a-considerar'));
     t.appendChild(el('p', 'resumen', S.numeros.resumen));
     t.appendChild(el('p', 'porque', S.porque));
-    tarjetaSim = t; tituloSim = S.cabecera;
+    tarjetaSim = t; tituloSim = S.subtitulo;
     function seguir() {
       mostrarChips();
       return sleep(E.recorrido.demoraAntesDeSiguienteTarjetaMs).then(function () {

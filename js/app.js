@@ -608,8 +608,8 @@
     window.ElliaChat.cargar(RESP);
     // La simulación se muestra en una pantalla aparte, a la que se llega desde el chat (9.3.4). Al volver, sigue la conversación.
     window.ElliaChat.abrirSimulacion(function (nodo, rotulo, alCerrar) {
-      var p = pantalla({ volver: function () { sacar(); if (alCerrar) alCerrar(); } });
-      p.setAttribute('aria-label', rotulo); p.classList.add('pantalla-simulacion');
+      var p = pantalla({ titulo: rotulo, volver: function () { sacar(); if (alCerrar) alCerrar(); } });
+      p.classList.add('pantalla-simulacion');
       p.cuerpo.appendChild(nodo); empujar(p);
       nodo.scrollIntoView && nodo.scrollIntoView({ block: 'start' });
     });
