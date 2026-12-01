@@ -1,0 +1,139 @@
+{
+  "version": "Prototipo 4, funcional. Borrador v0.1 (etapa 3: pantallas)",
+  "fuente": "Textos del prototipo de interfaz Ellia (borrador). Los marcadores entre llaves se reemplazan con cifras calculadas por js/calculo.js. Los textos de la conversación están en data/respuestas.json.",
+  "tabs": ["Ellia", "Notificaciones", "Proyecciones", "Historial", "Perfil"],
+  "volver": "Volver",
+  "acceso": { "lema": "Piensa antes de decidir", "iniciar": "Iniciar sesión", "crear": "Crear cuenta" },
+  "login": { "titulo": "Inicia sesión", "correo": "Correo", "correoEjemplo": "nombre@correo.cl", "contrasena": "Contraseña", "boton": "Iniciar sesión" },
+  "cuenta": {
+    "encabezado": "Crear cuenta", "titulo": "Tus datos de acceso",
+    "nombre": "Nombre de uso", "nombreAyuda": "Cómo quieres que te llame",
+    "correo": "Correo", "correoEjemplo": "nombre@correo.cl",
+    "contrasena": "Contraseña", "confirmar": "Confirmar contraseña",
+    "terminos": "Acepto los términos y condiciones y declaro ser mayor de edad",
+    "privacidad": "Acepto la política de privacidad", "boton": "Continuar"
+  },
+  "perfil": {
+    "encabezado": "Perfil financiero",
+    "continuar": "Continuar", "omitir": "Omitir esta sección",
+    "s1": {
+      "paso": "1 de 4", "titulo": "Tus ingresos",
+      "ingreso": "Ingreso mensual líquido", "ingresoValor": "$750.000",
+      "tipo": "Tus ingresos son", "tipos": ["Fijos", "Variables"],
+      "periodicidad": "Cada cuánto los recibes", "periodicidadAyuda": "Selecciona una opción",
+      "segunda": "Segunda fuente de ingresos (opcional)", "segundaAyuda": "Monto mensual"
+    },
+    "s2": {
+      "paso": "2 de 4", "titulo": "Tus compromisos de pago",
+      "tipos": "Tipos de compromiso", "opciones": ["Arriendo", "Servicios básicos e internet", "Telefonía", "Otro"], "seleccionados": [0, 1, 2],
+      "monto": "Monto total mensual de tus compromisos", "montoValor": "$285.000",
+      "variables": "Gastos variables mensuales (opcional)"
+    },
+    "s3": {
+      "paso": "3 de 4", "titulo": "Tus deudas",
+      "pregunta": "¿Tienes deudas actuales?", "respuestas": ["Sí", "No"],
+      "tipo": "Tipo de deuda", "tipoValor": "Compra en cuotas con tarjeta",
+      "adeudado": "Monto total adeudado (opcional)",
+      "cuota": "Cuota mensual comprometida", "cuotaValor": "$45.000",
+      "pendientes": "Cantidad de cuotas pendientes (opcional)", "pendientesValor": "6"
+    },
+    "s4": {
+      "paso": "4 de 4", "titulo": "Tu objetivo",
+      "objetivo": "Objetivo financiero principal", "objetivoValor": "Juntar $600.000 para un fondo de emergencia",
+      "plazo": "Plazo estimado para lograrlo", "plazoValor": "12 meses"
+    }
+  },
+  "confirmacion": {
+    "titulo": "Confirma lo que ingresaste", "confirmar": "Confirmar", "corregir": "Corregir",
+    "ingreso": "Ingreso mensual líquido", "tipoIngresos": "Tipo de ingresos", "periodicidad": "Periodicidad",
+    "compromisos": "Compromisos de pago", "montoMensual": "Monto total mensual",
+    "tipoDeuda": "Tipo de deuda", "cuotaMensual": "Cuota mensual", "cuotasPendientes": "Cuotas pendientes",
+    "objetivo": "Objetivo", "plazo": "Plazo"
+  },
+  "omitir": { "texto": "Si omites esta sección, el apoyo de Ellia será más general y menos preciso.", "omitir": "Omitir de todos modos", "volver": "Volver a la sección" },
+  "autorizacion": {
+    "encabezado": "Autorización", "titulo": "¿Dejas que Ellia conozca tu contexto?",
+    "texto": "Sirve para reconocer cuándo estás por decidir y avisarte. Puedes cambiarla después desde Perfil.",
+    "opciones": [
+      { "id": "general", "titulo": "Autorizo", "detalle": "En general" },
+      { "id": "apps", "titulo": "Autorizo en", "detalle": "Solo en las aplicaciones que elija" },
+      { "id": "no", "titulo": "No autorizo", "detalle": "Solo funciona la consulta" }
+    ],
+    "boton": "Confirmar"
+  },
+  "aplicaciones": { "titulo": "Elige las aplicaciones", "lista": ["Aplicación 1", "Aplicación 2", "Aplicación 3"], "ayuda": "Selecciona al menos una para continuar.", "boton": "Confirmar" },
+  "notificaciones": {
+    "titulo": "Activa las notificaciones",
+    "texto": "Así Ellia puede avisarte antes de que confirmes un crédito o una compra en cuotas.",
+    "activar": "Activar notificaciones", "ahoraNo": "Ahora no"
+  },
+  "permisoSistema": {
+    "titulo": "\"Ellia\" quiere enviarte notificaciones",
+    "texto": "Las notificaciones pueden incluir alertas y sonidos. Se pueden configurar en Ajustes.",
+    "noPermitir": "No permitir", "permitir": "Permitir"
+  },
+  "sinAutorizacion": {
+    "titulo": "Los avisos no estarán disponibles",
+    "texto": "No autorizaste a Ellia a conocer tu contexto, así que actuará solo cuando abras la consulta. Puedes cambiarlo en Perfil.",
+    "boton": "Entendido"
+  },
+  "alerta": {
+    "titulo": "Antes de continuar",
+    "texto": "Estas cuotas comprometerían el {pesoConCuota} de tus ingresos. Revisa la simulación antes de confirmar la compra.",
+    "botones": ["Seguir con la tarea", "Aceptar la alerta", "Ir a Ellia"]
+  },
+  "avisos": {
+    "titulo": "Notificaciones", "nivel3": "Nivel 3: Compra en cuotas", "porque": "Porque las cuotas pesan {pesoConCuota} de tus ingresos",
+    "vacioTitulo": "Aún no hay avisos", "vacioTexto": "Aquí verás los avisos que Ellia te envíe, con su nivel y el porqué.",
+    "sinAutTitulo": "Los avisos no están disponibles",
+    "sinAutTexto": "No autorizaste a Ellia a conocer tu contexto, así que solo actúa cuando abres la consulta. Puedes cambiarlo en Perfil."
+  },
+  "proyecciones": {
+    "titulo": "Proyecciones", "subtitulo": "El efecto de las operaciones que marcaste como tomadas.",
+    "fila": "{operacion}. Te quedan {margen} al mes y tus compromisos suman {peso} de tus ingresos.",
+    "pie": "Sin recomendaciones, solo tu situación.",
+    "linea": "Cuota de {cuota} por {cuotas} meses",
+    "vacioTitulo": "Aún no hay proyecciones", "vacioTexto": "Aquí verás el efecto de las operaciones que marques como tomadas desde el Historial."
+  },
+  "historial": {
+    "titulo": "Historial", "hoy": "Hoy",
+    "estados": { "decidida": "Decidida", "ignorada": "Ignorada", "pausa": "En pausa" },
+    "detalle": "Historial, detalle", "guardadas": "Simulación y frase del porqué guardadas.",
+    "tomada": "Marcar como tomada", "pausar": "Dejar en pausa con recordatorio",
+    "nota": "Al marcarla como tomada pasa a Proyecciones y se actualiza tu perfil.",
+    "vacioTitulo": "Aún no hay consultas", "vacioTexto": "Aquí verás tus consultas e intervenciones con su estado.",
+    "recordatorio": "Recordatorio", "recordatorioTexto": "Si quieres, Ellia te avisa para que retomes esta operación.",
+    "activarRecordatorio": "Activar recordatorio", "guardar": "Guardar"
+  },
+  "escenarios": {
+    "1": { "nombre": "Escenario 1: Crédito de consumo", "operacion": "Crédito de consumo", "titulo": "Escenario 1: Crédito de consumo, $900.000 en 12 cuotas", "porque": "Te mostramos esto porque estás por tomar un crédito." },
+    "2": { "nombre": "Escenario 2: Compra en cuotas", "operacion": "Compra en cuotas", "titulo": "Escenario 2: Compra en cuotas, $650.000 en 18 cuotas", "porque": "Te mostramos esto porque estás por hacer una compra en cuotas con interés." }
+  },
+  "cifrasClave": { "margen": "te quedarían al mes", "total": "pagarías en total", "peso": "de tus ingresos quedaría comprometido" },
+  "perfilTab": {
+    "titulo": "Perfil",
+    "filas": ["Datos personales y perfil financiero", "Autorización y datos", "Notificaciones", "Cómo funciona Ellia y sus límites", "Borrar mis datos y mi cuenta"],
+    "f02": {
+      "titulo": "Datos personales y perfil financiero", "nombre": "Nombre de uso", "correo": "Correo",
+      "ingreso": "Ingreso mensual líquido", "compromisos": "Compromisos de pago", "deuda": "Deuda: cuota $45.000, 6 cuotas pendientes",
+      "objetivo": "Objetivo: $600.000 en 12 meses", "guardar": "Guardar cambios"
+    },
+    "f03": {
+      "titulo": "Autorización y datos", "autorizacion": "Autorización",
+      "estados": { "general": "Autorizo en general", "apps": "Autorizo en aplicaciones elegidas", "no": "No autorizo" },
+      "datos": "Datos que usa Ellia", "datosTexto": "Ingresos, compromisos de pago y deudas actuales. Con tu permiso, datos de la operación.",
+      "cambiar": "Cambiar autorización", "corregir": "Corregir o retirar mis datos"
+    },
+    "f04": {
+      "titulo": "Notificaciones", "frecuencia": "Frecuencia de las intervenciones", "frecuencias": ["Menos", "Normal", "Más"],
+      "intensidad": "Intensidad", "intensidades": ["Suave", "Media", "Alta"],
+      "nota": "Puedes ignorar o posponer una intervención sin culpa."
+    },
+    "f05": {
+      "titulo": "Cómo funciona Ellia",
+      "texto": "Ellia usa los datos que le das para mostrarte cómo quedaría tu mes con una operación. No te dice qué decidir: la decisión es tuya.",
+      "limitesTitulo": "Sus límites", "limitesTexto": "Ellia puede equivocarse. Su explicación puede no ser del todo acertada."
+    },
+    "f06": { "titulo": "Borrar mis datos y mi cuenta", "texto": "Se borrarán tus datos y tu cuenta. Esta acción no se puede deshacer.", "borrar": "Borrar", "cancelar": "Cancelar" }
+  }
+}
